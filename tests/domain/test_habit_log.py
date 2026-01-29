@@ -1,0 +1,22 @@
+import pytest
+from datetime import datetime, timedelta, UTC
+from src.domain.entities import HabitLog, Category
+from src.domain.entities import InvalidHabitDataError
+
+
+def test_habit_log_future_date_fails():
+    """ Validate that completed habit have a valid date"""
+    # Arrange
+
+    id_habit = 123
+    note = "Give myself a break of work"
+    completed_at = (datetime.now(UTC) + timedelta(days=1))
+
+    # Act
+    with pytest.raises(InvalidHabitDataError, match="The end date must not be a future date."):
+
+        habitlog = HabitLog(
+            id_habit=id_habit,
+            note=note,
+            completed_at=completed_at
+            )

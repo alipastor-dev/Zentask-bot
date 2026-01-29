@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, UTC
 from enum import Enum
 from src.domain.exceptions import InvalidHabitDataError
 
@@ -45,7 +45,7 @@ class Habit():
     user_id: int
     description: str
     category: Category | None
-    created_at: datetime = field(default_factory=datetime.now)
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def __post_init__(self):
         """Validates habit data after dataclass initialization."""
@@ -63,3 +63,26 @@ class Habit():
             raise InvalidHabitDataError("The frequency field cannot be empty.")
         if not self.description.strip():
             raise InvalidHabitDataError("The description field cannot be empty.")
+
+
+@dataclass
+class HabitLog():
+    id_habit: int
+    note: str | None
+    completed_at: datetime
+
+    def __post_init__(self):
+        """Validates habit date after dataclass initialization."""
+        self._validate_date()
+
+    def _validate_date(self) -> None:
+        """
+        Checks if the completed habit date is not a future date.
+        """
+        # Ensure the datetime is timezone-aware; default to UTC if it's naive.
+        self.completed_at = self.completed_at.replace(tzinfo=UTC) if self.completed_at.tzinfo is None \
+            else self.completed_at.astimezone(UTC)
+
+        # Prevent logging habit completions in the future to maintain data integrity.
+        if self.completed_at > datetime.now(UTC):
+            raise InvalidHabitDataError("The end date must not be a future date.")
