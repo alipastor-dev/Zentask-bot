@@ -1,5 +1,5 @@
 from src.domain.repositories.habit_repository import HabitRepository
-from src.domain.entities import Habit
+from src.domain.entities.habit import Habit
 
 
 class InMemoryHabitRepository(HabitRepository):
@@ -7,7 +7,7 @@ class InMemoryHabitRepository(HabitRepository):
         self._habits: dict[int, Habit] = {}
         super().__init__()
 
-    def save(self, habit: Habit) -> Habit:
+    def save_habit(self, habit: Habit) -> Habit:
         if habit.id_habit is None:
             habit.id_habit = (len(self._habits) + 1)
 

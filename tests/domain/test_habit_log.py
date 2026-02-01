@@ -1,7 +1,7 @@
 import pytest
 from datetime import datetime, timedelta, UTC
-from src.domain.entities import HabitLog, Category
-from src.domain.entities import InvalidHabitDataError
+from src.domain.entities.habit_log import HabitLog
+from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
 
 
 def test_habit_log_future_date_fails():

@@ -1,0 +1,36 @@
+# === Database ===
+*.db
+*.db-journal
+*.sql
+
+# === Txt and Logs ===
+*.txt
+*.log
+!requirements.txt
+
+# === Python (Bytecode and cache) ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# === Virtual enviroment ===
+venv/
+.venv/
+env/
+ENV/
+
+# === Secrets and local config ===
+.env
+*.secret
+*.pem
+
+# === IDE ===
+.vscode/
+*.swp
+*~
+
+# === System (WSL/Arch) ===
+.DS_Store
+Thumbs.db

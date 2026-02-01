@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from src.domain.entities import Habit
+from src.domain.entities.habit import Habit
 
 
 class HabitRepository(ABC):
@@ -7,7 +7,7 @@ class HabitRepository(ABC):
     Abstract interface for habit persistence and retrieval.
     """
     @abstractmethod
-    def save(self, habit: Habit) -> Habit:
+    def save_habit(self, habit: Habit) -> Habit:
         pass
 
     @abstractmethod

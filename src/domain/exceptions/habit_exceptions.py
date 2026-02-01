@@ -1,10 +1,4 @@
-class HabitTrackerException(Exception):
-    """
-    Docstring for HabitTrackerException
-    """
-    def __init__(self, message: str) -> None:
-        self.message = message
-        super().__init__(message)
+from src.domain.exceptions.habit_tracker_exception import HabitTrackerException
 
 
 class HabitAlreadyExistError(HabitTrackerException):

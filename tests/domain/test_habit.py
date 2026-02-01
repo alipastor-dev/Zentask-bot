@@ -1,7 +1,6 @@
 import pytest
-from src.domain.exceptions import HabitAlreadyExistError, \
-    InvalidHabitDataError, HabitNotFoundError
-from src.domain.entities import Habit, Category
+from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
+from src.domain.entities.habit import Habit, Category
 
 
 def test_habit_creation_success():
