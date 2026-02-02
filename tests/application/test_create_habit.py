@@ -4,6 +4,9 @@ from src.infrastructure.repositories.in_memory.in_memory_habit_repository import
 from src.infrastructure.repositories.in_memory.in_memory_user_repository import InMemoryUserRepository
 from src.application.use_cases.create_habit import CreateHabit
 
+"""Behavioral tests for CreateHabit
+Follows the Arrange-Act-Assert pattern to validate business logic."""
+
 
 def test_create_habit_successfully():
     # Arrange
@@ -16,18 +19,17 @@ def test_create_habit_successfully():
     user = User("JuanitoAlimaña", user_id=1, telegram_id=1)
     user_repository.save_user(user=user)
 
-    name = "Read Python Book"
-    user_id = 1
-    frequency = "daily"
-    category = Category.STUDY
-    description = "Reading to improve my knowledge"
-
+    data = {"name": "Read Python Book",
+            "user_id": 1,
+            "frequency": "daily",
+            "category": Category.STUDY,
+            "description": "Reading to improve my knowledge"}
 
     # Act
-    created_habit = use_case.execute(user_id=user_id, name=name,
-                                     frequency=frequency,
-                                     category=category,
-                                     description=description)
+    created_habit = use_case.execute(user_id=data["user_id"], name=data["name"],
+                                     frequency=data["frequency"],
+                                     category=data["category"],
+                                     description=data["description"])
 
     # Assert: Verify the outcome
     assert created_habit.name == "Read Python Book"

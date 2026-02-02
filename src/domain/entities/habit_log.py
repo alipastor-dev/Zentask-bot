@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass
 from datetime import datetime, UTC
 from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
@@ -6,6 +5,10 @@ from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
 
 @dataclass
 class HabitLog():
+    """
+    Entity representing a single execution of a habit.
+    Tracks completion time and optional progress notes."""
+
     id_habit: int
     note: str | None
     completed_at: datetime

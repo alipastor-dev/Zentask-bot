@@ -3,6 +3,9 @@ from datetime import datetime, timedelta, UTC
 from src.domain.entities.habit_log import HabitLog
 from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
 
+"""Behavioral tests for habitlog entity.
+Follows the Arrange-Act-Assert pattern to validate business logic."""
+
 
 def test_habit_log_future_date_fails():
     """ Validate that completed habit have a valid date"""

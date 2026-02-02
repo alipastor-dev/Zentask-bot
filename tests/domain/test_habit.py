@@ -2,6 +2,9 @@ import pytest
 from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
 from src.domain.entities.habit import Habit, Category
 
+"""Behavioral tests for habit entity
+Follows the Arrange-Act-Assert pattern to validate business logic."""
+
 
 def test_habit_creation_success():
     """
@@ -13,7 +16,7 @@ def test_habit_creation_success():
     id_habit = 1233
     user_id = 25189
     description = "Improve my prose"
-    category = Category.SPORTS
+    category = Category.STUDY
 
     # act
     habit = Habit(
@@ -44,7 +47,7 @@ def test_habit_creation_empty_name_raises_error():
     id_habit = 1233
     user_id = 25189
     description = "Improve my prose"
-    category = Category.SPORTS
+    category = Category.STUDY
 
     # act
     with pytest.raises(InvalidHabitDataError, match="The name field cannot be empty."):
@@ -69,7 +72,7 @@ def test_habit_creation_whitespace_name_raises_error():
     id_habit = 1233
     user_id = 25189
     description = "Improve my prose"
-    category = Category.SPORTS
+    category = Category.STUDY
 
     # act
     with pytest.raises(InvalidHabitDataError, match="The name field cannot be empty."):
