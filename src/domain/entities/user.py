@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from src.domain.exceptions.user_exceptions import InvalidUserDataError
 
+
 @dataclass
 class User():
     """Represents a system user, mapping internal domain identity to Telegram identity."""

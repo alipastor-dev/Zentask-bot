@@ -31,7 +31,7 @@ def test_get_existing_users():
     user_repository = InMemoryUserRepository()
     use_case = GetOrCreateUser(user_repository)
 
-     # Act
+    # Act
     user_repository.save_user(saved_user)
     user = use_case.execute(telegram_id, username)
 

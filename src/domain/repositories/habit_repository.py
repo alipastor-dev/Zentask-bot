@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from src.domain.entities.habit import Habit
+from src.domain.entities.habit_log import HabitLog
 
 
 class HabitRepository(ABC):
@@ -8,6 +9,10 @@ class HabitRepository(ABC):
     """
     @abstractmethod
     def save_habit(self, habit: Habit) -> Habit:
+        pass
+
+    @abstractmethod
+    def save_log(self, log: HabitLog) -> HabitLog:
         pass
 
     @abstractmethod

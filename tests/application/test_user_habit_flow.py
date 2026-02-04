@@ -1,5 +1,5 @@
 import pytest
-from src.domain.entities.habit import Category
+from src.domain.entities.constants import Category, Frequency
 from src.infrastructure.repositories.in_memory.in_memory_habit_repository import InMemoryHabitRepository
 from src.infrastructure.repositories.in_memory.in_memory_user_repository import InMemoryUserRepository
 from src.application.use_cases.get_or_create_user import GetOrCreateUser
@@ -16,17 +16,19 @@ def test_user_habit_flow():
     get_create_user = GetOrCreateUser(user_repo=user_repo)
     create_habit = CreateHabit(user_repo=user_repo, habit_repo=habit_repo)
 
-    telegram_id = 12
-    username = "JuanitoAlimaña"
+    user_data = {
+        "telegram_id": 10,
+        "username": "JuanitoAlimaña"
+    }
     habit_data = {
         "name": "Read 10 books",
-        "freq": "Yearly",
+        "freq": Frequency.CUSTOM,
         "description": "Improve my knowledge",
         "category": Category.STUDY
     }
 
     # Act
-    user = get_create_user.execute(telegram_id=telegram_id, username=username)
+    user = get_create_user.execute(telegram_id=user_data["telegram_id"], username=user_data["username"])
     habit = create_habit.execute(
         user_id=user.user_id,
         name=habit_data["name"],

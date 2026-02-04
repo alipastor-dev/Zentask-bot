@@ -9,7 +9,7 @@ class HabitLog():
     Entity representing a single execution of a habit.
     Tracks completion time and optional progress notes."""
 
-    id_habit: int
+    id_log: int
     note: str | None
     completed_at: datetime
 

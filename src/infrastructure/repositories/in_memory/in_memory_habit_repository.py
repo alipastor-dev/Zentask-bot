@@ -1,5 +1,6 @@
-from src.domain.repositories.habit_repository import HabitRepository
 from src.domain.entities.habit import Habit
+from src.domain.entities.habit_log import HabitLog
+from src.domain.repositories.habit_repository import HabitRepository
 
 
 class InMemoryHabitRepository(HabitRepository):
@@ -7,6 +8,7 @@ class InMemoryHabitRepository(HabitRepository):
         Designed for fast testing and volatile development environments."""
     def __init__(self) -> None:
         self._habits: dict[int, Habit] = {}
+        self._logs: dict[int, HabitLog] = {}
         super().__init__()
 
     def save_habit(self, habit: Habit) -> Habit:
@@ -17,6 +19,15 @@ class InMemoryHabitRepository(HabitRepository):
         self._habits[habit.id_habit] = habit
 
         return habit
+    
+    def save_log(self, log: HabitLog) -> HabitLog:
+        """Persists the entity and assigns a manual incremental ID if not present."""
+        if log.id_log is None:
+            log.id_log = (len(self._logs) + 1)
+
+        self._logs[log.id_log] = log
+
+        return log
 
     def get_by_id(self, habit_id: int) -> Habit | None:
         """Retrieves a specific habit by its unique identifier. Returns None if not found."""

@@ -1,25 +1,10 @@
 from dataclasses import dataclass, field
 from datetime import datetime, UTC
-from enum import Enum
+from src.domain.entities.constants import Category, Frequency
 from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
 
 
-class Category(Enum):
-    """
-    Enumeration for habit classifications.
 
-    Attributes:
-        SPORTS: Physical activities and exercise.
-        HEALTH: Medical, nutritional, or wellness-related habits.
-        STUDY: Learning and academic progress.
-        LEISURE: Hobbies and free time management.
-        OTHER: Any habit that doesn't fit in the main categories.
-    """
-    SPORTS = "Sports"
-    HEALTH = "Health"
-    STUDY = "Study"
-    LEISURE = "Leisure"
-    OTHER = "Other"
 
 
 @dataclass
@@ -40,7 +25,7 @@ class Habit():
     created_at: automatic stamp of when the habits was created
     """
     name: str
-    frequency: str
+    frequency: Frequency
     id_habit: int | None
     user_id: int
     description: str
@@ -59,7 +44,5 @@ class Habit():
         """
         if not self.name.strip():
             raise InvalidHabitDataError("The name field cannot be empty.")
-        if not self.frequency.strip():
-            raise InvalidHabitDataError("The frequency field cannot be empty.")
         if not self.description.strip():
             raise InvalidHabitDataError("The description field cannot be empty.")

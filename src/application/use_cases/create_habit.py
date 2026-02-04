@@ -17,8 +17,8 @@ class CreateHabit():
         
         """Orchestrates habit creation: validates owner, instantiates entity, and persists it."""
 
-        user_finded = self.user_repo.get_by_id(user_id)
-        if user_finded is None:
+        user_found = self.user_repo.get_by_id(user_id)
+        if user_found is None:
             raise UserNotFoundError(f"User does not exist by {user_id}")
 
         new_habit = Habit(
