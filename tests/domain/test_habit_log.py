@@ -19,6 +19,8 @@ def test_habit_log_future_date_fails():
     with pytest.raises(InvalidHabitDataError, match="The end date must not be a future date."):
 
         habitlog = HabitLog(
+            finished= True,
+            id_log=None,
             id_habit=id_habit,
             note=note,
             completed_at=completed_at

@@ -1,6 +1,8 @@
 from src.domain.repositories.habit_repository import HabitRepository
 from src.domain.repositories.user_repository import UserRepository
-from src.domain.entities.habit import Habit, Category
+from src.domain.entities.habit import Habit
+from src.domain.entities.constants import Category, Frequency
+
 from src.domain.exceptions.user_exceptions import UserNotFoundError
 
 
@@ -13,7 +15,7 @@ class CreateHabit():
         self.user_repo = user_repo
         self.habit_repo = habit_repo
 
-    def execute(self, user_id: int, name: str, frequency: str, category: Category, description: str) -> Habit:
+    def execute(self, user_id: int, name: str, frequency: Frequency, category: Category, description: str) -> Habit:
         
         """Orchestrates habit creation: validates owner, instantiates entity, and persists it."""
 

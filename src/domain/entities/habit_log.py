@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import datetime, UTC
 from src.domain.exceptions.habit_exceptions import InvalidHabitDataError
+from src.domain.exceptions.log_exceptions import InvalidLengthNoteError
+
 
 
 @dataclass
@@ -9,7 +11,9 @@ class HabitLog():
     Entity representing a single execution of a habit.
     Tracks completion time and optional progress notes."""
 
-    id_log: int
+    id_habit: int
+    finished: bool
+    id_log: int | None
     note: str | None
     completed_at: datetime
 
@@ -28,3 +32,10 @@ class HabitLog():
         # Prevent logging habit completions in the future to maintain data integrity.
         if self.completed_at > datetime.now(UTC):
             raise InvalidHabitDataError("The end date must not be a future date.")
+        
+        # Checks if the note length is within the 100-character limit.
+        if self.note and len(self.note) > 100:
+            raise InvalidLengthNoteError(
+                f"Note exceeds maximum length of 100 characters "
+                f"(provided: {len(self.note)} characters)."
+            )
